@@ -84,6 +84,9 @@ def test_kanban_worker_env_overrides_profile_toolset_filter(monkeypatch, tmp_pat
     names = {s["function"].get("name") for s in schema if "function" in s}
     assert "kanban_show" in names
     assert "kanban_complete" in names
+    # Schema construction can precede claim-lock injection; visibility must
+    # remain keyed to stable worker scope while the handler enforces the lock.
+    assert "kanban_to_review" in names
     assert "kanban_block" in names
     assert "kanban_list" not in names
 
